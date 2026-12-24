@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratik Prajn | AI Engineer and Backend Developer</title>
+<meta name="description" content="Pratik Prajn, AI Engineer and Backend Developer. B.Tech, IIT Indore. I build LLM applications, agentic systems and the backend services behind them.">
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --text: #16181d;
+    --muted: #5b6270;
+    --line: #e4e6ea;
+    --accent: #1f4fd8;
+    --accent-text: #ffffff;
+    --todo-bg: #fff3bf;
+    --todo-text: #5c4400;
+    --radius: 10px;
+    --max: 880px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --text: #eceef2;
+      --muted: #a0a7b4;
+      --line: #272b35;
+      --accent: #8fb0ff;
+      --accent-text: #0f1115;
+      --todo-bg: #4a3b00;
+      --todo-text: #ffe58a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+  .brand { font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+  .nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; padding: 6px 0; }
+  .nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; }
+  .hero .title { font-size: 1.2rem; font-weight: 600; color: var(--accent); margin: 0 0 16px; }
+  .hero .lede { font-size: 1.2rem; color: var(--muted); max-width: 34em; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 20px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); color: var(--text);
+    font: inherit; font-weight: 600; font-size: 16px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 24px; font-weight: 700; }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; }
+  .prose { max-width: 40em; }
+  .facts { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+  .facts li { display: grid; grid-template-columns: 9em 1fr; gap: 12px; }
+  .facts span:first-child { color: var(--muted); }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .meta { font-size: 0.82rem; color: var(--muted); margin: 0 0 8px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 0.86rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; }
+
+  .awards { list-style: none; padding: 0; margin: 0; }
+  .awards li { display: grid; grid-template-columns: 4.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .awards li:last-child { border-bottom: 0; }
+  .awards .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .awards strong { display: block; }
+  .awards span.detail { color: var(--muted); font-size: 0.96rem; }
+
+  .contact p.big { font-size: 1.35rem; letter-spacing: -0.01em; max-width: 26em; margin-bottom: 24px; }
+  .links { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+  .todo { background: var(--todo-bg); color: var(--todo-text); padding: 1px 6px; border-radius: 4px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .site-header .wrap { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 10px; padding-bottom: 6px; }
+    .nav { gap: 4px 16px; }
+    .hero { padding: 56px 0 48px; }
+    .actions .btn { width: 100%; }
+    section { padding: 44px 0; }
+    .facts li { grid-template-columns: 1fr; gap: 0; }
+    .awards li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Pratik Prajn</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <h1>Pratik Prajn</h1>
+    <p class="title">AI Engineer and Backend Developer</p>
+    <p class="lede">I build LLM applications and agentic systems, and the backend services that keep them running in production.</p>
+    <div class="actions">
+      <!-- REPLACE: your email (appears 3 times in this file) -->
+      <a class="btn primary" href="mailto:you@example.com">Email me</a>
+      <!-- REPLACE: link to your resume PDF, e.g. resume.pdf in the same repo -->
+      <a class="btn" href="RESUME_URL">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/pratik-prajn" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="prose">
+        <p>I'm an AI engineer with a B.Tech from IIT Indore. I work on AI systems that do more than chat: agents that reason, call tools and APIs, retrieve the right documents, and finish the task.</p>
+        <p>I take projects from idea to architecture, implementation and deployment, and I care most about the part after the demo: evaluation, reliability and the backend that carries real traffic.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Education</span><span>B.Tech, IIT Indore <span class="todo">add branch and graduation year</span></span></li>
+        <li><span>Focus</span><span>Agentic AI, LLM applications, RAG and document intelligence, backend engineering, developer tools</span></li>
+        <li><span>Learning now</span><span>System design, LLM evaluation, scalable backend architecture</span></li>
+        <li><span>Open to</span><span><span class="todo">roles and locations you want, e.g. AI Engineer, remote or Bengaluru</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>AI and LLM</h3>
+          <ul class="tags">
+            <li>Agents</li><li>RAG</li><li>LangChain</li><li>LangGraph</li><li>LLM evaluation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Backend</h3>
+          <ul class="tags">
+            <li>FastAPI</li><li>Django</li><li>REST APIs</li><li>Redis</li>
+            <li><span class="todo">your databases</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Web</h3>
+          <ul class="tags">
+            <li>React</li><li>Next.js</li><li>JavaScript</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cloud and DevOps</h3>
+          <ul class="tags">
+            <li><span class="todo">your cloud and CI tools</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Game development</h3>
+          <ul class="tags">
+            <li>Unity</li><li>C#</li><li>3D</li><li>Game systems</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li>Python</li><li>C#</li><li>JavaScript</li>
+            <li><span class="todo">confirm or add</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <article class="card">
+          <p class="meta">Python <span class="todo">add stack</span></p>
+          <h3><a href="REPO_URL"><span class="todo">Your strongest AI project</span></a></h3>
+          <p><span class="todo">Two lines: what it does, what you built, one result with a number. Put your best agent or RAG project here; it is what an AI recruiter looks for first.</span></p>
+        </article>
+
+        <article class="card">
+          <p class="meta">Python</p>
+          <h3><a href="https://github.com/pratik-prajn/hiwrr" rel="noopener">hiwrr</a></h3>
+          <p><span class="todo">One line: what it does and your part in it.</span></p>
+        </article>
+
+        <article class="card">
+          <p class="meta">C# · IITI Summer of Code 2023</p>
+          <h3><a href="https://github.com/DSC-IIT-Indore/IITISoC23-Game1-EndlessRunner" rel="noopener">Endless Runner</a></h3>
+          <p>An endless runner game built with a team during IITISoC 2023. <span class="todo">Add what you owned, e.g. level generation or player controls.</span></p>
+        </article>
+
+        <article class="card">
+          <p class="meta">Python</p>
+          <h3><a href="https://github.com/pratik-prajn/IITI_Students_Exams_corner" rel="noopener">IITI Students Exams Corner</a></h3>
+          <p>An exam resource tool for IIT Indore students. <span class="todo">Confirm, then add what it does and who uses it.</span></p>
+        </article>
+
+        <article class="card">
+          <p class="meta">JavaScript · contributor</p>
+          <h3><a href="https://github.com/pratik-prajn/mems_website2023" rel="noopener">MEMS Website 2023</a></h3>
+          <p>A department website I contributed to at IIT Indore. <span class="todo">Add the pages or features you built.</span></p>
+        </article>
+
+        <article class="card">
+          <p class="meta">Mathematica</p>
+          <h3><a href="https://github.com/pratik-prajn/interiit12" rel="noopener">Inter IIT 12</a></h3>
+          <p>Work from Inter IIT Tech Meet 12. <span class="todo">Add the problem statement and your contribution.</span></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <h2>Achievements</h2>
+      <ul class="awards">
+        <li>
+          <span class="year">2023</span>
+          <span><strong>Bronze Medal, Inter IIT Tech Meet</strong><span class="detail">Game Development</span></span>
+        </li>
+        <li>
+          <span class="year">2023</span>
+          <span><strong>4th Position, Inter IIT Cultural Meet</strong><span class="detail">3D Animation</span></span>
+        </li>
+        <li>
+          <span class="year"><span class="todo">year</span></span>
+          <span><strong>GirlScript Summer of Code</strong><span class="detail">Open source contributor</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="big">I'm looking for AI engineering and backend roles. If you're hiring, email me and I'll reply within a day.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
+        <button class="btn" type="button" id="copy-email" data-email="you@example.com">Copy email</button>
+      </div>
+      <ul class="links">
+        <li><a href="RESUME_URL">Resume</a></li>
+        <!-- REPLACE: your LinkedIn profile URL -->
+        <li><a href="LINKEDIN_URL" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/pratik-prajn" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Pratik Prajn</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', function () {
+    var email = copyBtn.getAttribute('data-email');
+    if (!navigator.clipboard) { window.location.href = 'mailto:' + email; return; }
+    navigator.clipboard.writeText(email).then(function () {
+      copyBtn.textContent = 'Copied';
+      setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
